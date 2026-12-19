@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZOKO: Block Intercept — Support &amp; Help</title>
+  <meta name="description" content="Official support page, FAQ, and online contact form for ZOKO: Block Intercept (iOS &amp; Android).">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <style>
+    :root {
+      --bg: #0e1018;
+      --card: #171a26;
+      --card-hover: #1c2030;
+      --input-bg: #10131e;
+      --border: #2a3045;
+      --text: #eef1f8;
+      --muted: #98a2b8;
+      --red: #f0005c;
+      --blue: #3b82f6;
+      --green: #22c55e;
+      --yellow: #facc15;
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(42, 48, 69, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(42, 48, 69, 0.22) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .gem-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--red) 0%, var(--red) 25%, var(--yellow) 25%, var(--yellow) 50%, var(--green) 50%, var(--green) 75%, var(--blue) 75%, var(--blue) 100%);
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .topbar-brand {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: var(--card);
+      text-decoration: none;
+    }
+
+    .lang-btn {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .lang-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--blue);
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .app-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      image-rendering: pixelated;
+      background: #0b0d14;
+    }
+
+    .hero-text h1 {
+      margin: 0 0 4px;
+      font-size: 1.55rem;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-sub {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .badge.b-green { border-color: rgba(34, 197, 94, 0.45); color: #86efac; }
+    .badge.b-yellow { border-color: rgba(250, 204, 21, 0.45); color: #fde047; }
+    .badge.b-blue { border-color: rgba(59, 130, 246, 0.45); color: #93c5fd; }
+    .badge.b-red { border-color: rgba(240, 0, 92, 0.45); color: #fda4af; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-yellow { background: var(--yellow); }
+    .dot-blue { background: var(--blue); }
+    .dot-red { background: var(--red); }
+
+    .rules-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-list li {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.94rem;
+    }
+
+    .rules-list strong {
+      color: var(--text);
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    details {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+
+    details[open] {
+      border-color: rgba(59, 130, 246, 0.55);
+    }
+
+    summary {
+      padding: 13px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 1.1rem;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    details[open] summary::after {
+      content: "−";
+      color: var(--red);
+    }
+
+    .faq-body {
+      padding: 0 16px 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      border-top: 1px solid rgba(42, 48, 69, 0.55);
+      padding-top: 12px;
+    }
+
+    .form-intro {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .opt {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 0.8rem;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .submit-btn {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.92;
+    }
+
+    .submit-btn:active {
+      transform: translateY(1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .form-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .status {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-top: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    .status.success {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #bbf7d0;
+    }
+
+    .status.error {
+      background: rgba(240, 0, 92, 0.12);
+      border-color: rgba(240, 0, 92, 0.45);
+      color: #fecdd3;
+    }
+
+    .status.warn {
+      background: rgba(250, 204, 21, 0.12);
+      border-color: rgba(250, 204, 21, 0.45);
+      color: #fef08a;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .sep {
+      color: var(--border);
+    }
+
+    /* Language switching */
+    html[data-lang="en"] [data-lang="zh"] { display: none !important; }
+    html[data-lang="zh"] [data-lang="en"] { display: none !important; }
+
+    @media (max-width: 600px) {
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 18px;
+      }
+
+      .card {
+        padding: 18px 16px;
+      }
+
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-brand {
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="gem-bar" aria-hidden="true"></div>
+
+  <div class="container">
+    <nav class="topbar" aria-label="Primary navigation">
+      <div class="topbar-brand">ZOKO // SUPPORT</div>
+      <div class="topbar-actions">
+        <a class="nav-link" href="./privacy.html">
+          <span data-lang="en">Privacy Policy</span>
+          <span data-lang="zh">隐私政策</span>
+        </a>
+        <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language">中文</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <img class="app-icon" src="./icon.png" alt="ZOKO: Block Intercept icon" width="84" height="84">
+      <div class="hero-text">
+        <h1>ZOKO: Block Intercept</h1>
+        <p class="hero-sub">
+          <span data-lang="en">Official Support &amp; Help</span>
+          <span data-lang="zh">官方技术支持与帮助</span>
+        </p>
+        <div class="badges">
+          <span class="badge b-green">
+            <span data-lang="en">100% Offline</span>
+            <span data-lang="zh">完全离线</span>
+          </span>
+          <span class="badge b-yellow">
+            <span data-lang="en">No Ads</span>
+            <span data-lang="zh">无广告</span>
+          </span>
+          <span class="badge b-blue">
+            <span data-lang="en">No In-App Purchases</span>
+            <span data-lang="zh">无内购</span>
+          </span>
+          <span class="badge b-red">iOS &amp; Android</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="controls-title">
+      <h2 id="controls-title">
+        <span class="dot dot-yellow" aria-hidden="true"></span>
+        <span data-lang="en">Quick Controls &amp; Rules</span>
+        <span data-lang="zh">快速操作与规则</span>
+      </h2>
+      <ul class="rules-list">
+        <li>
+          <span data-lang="en"><strong>Move:</strong> Drag on the board or use the virtual D-Pad below to move and face a direction.</span>
+          <span data-lang="zh"><strong>移动：</strong>在棋盘上拖动，或使用下方的虚拟十字方向键移动并切换朝向。</span>
+        </li>
+        <li>
+          <span data-lang="en"><strong>Fire:</strong> Tap the board or anywhere on the bottom bar outside the D-Pad to shoot forward.</span>
+          <span data-lang="zh"><strong>开火：</strong>轻点棋盘，或点击下黑边十字键以外的任意位置朝正面开火。</span>
+        </li>
+        <li>
+          <span data-lang="en"><strong>Match &amp; Swap:</strong> Hit matching colored blocks to clear chains; strike a different color to swap colors on the fly.</span>
+          <span data-lang="zh"><strong>连锁与换色：</strong>击中同色方块可连带身后同色一并消除；击中异色则会顺手互换颜色。</span>
+        </li>
+        <li>
+          <span data-lang="en"><strong>Special Blocks &amp; FEVER:</strong> Use proximity, line, and color bombs to survive. Collect <strong>5 golden springs</strong> to clear the board and gain <strong>+1 extra life</strong>.</span>
+          <span data-lang="zh"><strong>特殊块与狂热模式：</strong>善用邻近炸弹、直线炸弹、彩色炸弹与 FEVER 模式化险为夷。集满 <strong>5 个黄金弹簧</strong>可清空全场并获得 <strong>+1 条生命</strong>。</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="faq-title">
+      <h2 id="faq-title">
+        <span class="dot dot-blue" aria-hidden="true"></span>
+        <span data-lang="en">Frequently Asked Questions</span>
+        <span data-lang="zh">常见问题（FAQ）</span>
+      </h2>
+      <div class="faq-list">
+        <details>
+          <summary>
+            <span data-lang="en">How do I customize controls, D-Pad size, or language?</span>
+            <span data-lang="zh">如何调整操作、十字键大小或切换语言？</span>
+          </summary>
+          <div class="faq-body">
+            <span data-lang="en">Open <strong>Settings</strong> from the main menu or the pause screen. You can resize and reposition the virtual D-Pad, adjust movement speed, UI scale, sound volume, vibration feedback, and switch between <strong>English</strong>, <strong>简体中文</strong>, <strong>繁體中文</strong>, and <strong>Español</strong>.</span>
+            <span data-lang="zh">在主菜单或暂停界面打开<strong>设置</strong>，即可自由调整虚拟十字方向键的大小与位置、移动速度、界面缩放、音效音量、震动开关，并随时切换 <strong>English</strong>、<strong>简体中文</strong>、<strong>繁體中文</strong>、<strong>Español</strong> 四种语言。</span>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span data-lang="en">Where are my high scores and settings saved?</span>
+            <span data-lang="zh">最高分和设置保存在哪里？卸载后会丢失吗？</span>
+          </summary>
+          <div class="faq-body">
+            <span data-lang="en">Each game mode (<strong>4×4</strong>, <strong>6×6</strong>, <strong>Floor</strong>, and <strong>Bridge</strong>) keeps its own separate high score strictly on your device. There is no cloud account. Uninstalling the app deletes your local saves unless your device's operating system backup (such as iCloud Backup or Android Auto Backup) restores them.</span>
+            <span data-lang="zh">每种模式（<strong>4×4</strong>、<strong>6×6</strong>、<strong>地板模式</strong>、<strong>桥模式</strong>）都各自记录最高分，所有数据仅保存在你的本机设备中，没有云端账号。卸载应用会清除本地记录（除非你设备的系统备份，如 iCloud 备份或 Android 自动备份，在重装时将其恢复）。</span>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span data-lang="en">There is no sound or vibration. What should I check?</span>
+            <span data-lang="zh">没有声音或没有震动怎么办？</span>
+          </summary>
+          <div class="faq-body">
+            <span data-lang="en">First check your device's Ring/Silent switch (on iPhone) and media volume. Then open the in-app <strong>Settings</strong> menu and make sure <strong>Volume</strong> is above 0% and <strong>Vibration</strong> is turned on. If the game is interrupted by a call or alarm, simply pause and resume to restore normal audio.</span>
+            <span data-lang="zh">请先检查手机的静音开关（iPhone）与媒体音量，再进入游戏内的<strong>设置</strong>页面确认<strong>音量</strong>大于 0%、且<strong>震动</strong>开关已开启。如果被来电或闹钟打断，暂停后再继续即可恢复正常音效。</span>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span data-lang="en">Does ZOKO require an internet connection or collect personal data?</span>
+            <span data-lang="zh">ZOKO 需要联网吗？会收集个人信息吗？</span>
+          </summary>
+          <div class="faq-body">
+            <span data-lang="en">No. ZOKO: Block Intercept works 100% offline, has no ads, no in-app purchases, and collects no personal data or analytics. Read the full details in our <a href="./privacy.html">Privacy Policy</a>.</span>
+            <span data-lang="zh">不需要。ZOKO: Block Intercept 完全离线运行，无广告、无内购，也不收集任何个人信息或统计数据。详情请参阅我们的<a href="./privacy.html">隐私政策</a>。</span>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">
+        <span class="dot dot-red" aria-hidden="true"></span>
+        <span data-lang="en">Contact Support</span>
+        <span data-lang="zh">联系技术支持</span>
+      </h2>
+      <p class="form-intro">
+        <span data-lang="en">Found a bug, have a question, or want to share feedback? Submit the form below—no account or login required.</span>
+        <span data-lang="zh">遇到问题、发现 Bug 或有改进建议？直接填写下方表单即可提交，无需登录账号。</span>
+      </p>
+
+      <form id="support-form" class="form-grid" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="ea775702-c0a3-4624-8394-ca31e70c42b3">
+        <input type="hidden" name="subject" value="ZOKO: Block Intercept Support Request">
+        <input type="hidden" name="from_name" value="ZOKO Support Page">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div>
+          <label for="topic">
+            <span data-lang="en">Topic</span>
+            <span data-lang="zh">问题类型</span>
+          </label>
+          <select id="topic" name="topic" required>
+            <option value="Bug Report" data-en="Bug Report" data-zh="Bug 反馈">Bug Report</option>
+            <option value="Gameplay Question" data-en="Gameplay Question" data-zh="玩法咨询">Gameplay Question</option>
+            <option value="Feedback & Suggestion" data-en="Feedback &amp; Suggestion" data-zh="功能建议">Feedback &amp; Suggestion</option>
+            <option value="Privacy Inquiry" data-en="Privacy Inquiry" data-zh="隐私相关咨询">Privacy Inquiry</option>
+            <option value="Other" data-en="Other" data-zh="其他">Other</option>
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label for="device">
+              <span data-lang="en">Device &amp; OS</span>
+              <span data-lang="zh">设备与系统</span>
+              <span class="opt">
+                <span data-lang="en">(optional)</span>
+                <span data-lang="zh">（选填）</span>
+              </span>
+            </label>
+            <input id="device" type="text" name="device" placeholder="e.g. iPhone 15, iOS 18" data-placeholder-en="e.g. iPhone 15, iOS 18" data-placeholder-zh="例如：iPhone 15, iOS 18">
+          </div>
+
+          <div>
+            <label for="version">
+              <span data-lang="en">App Version</span>
+              <span data-lang="zh">应用版本</span>
+            </label>
+            <input id="version" type="text" name="version" value="1.0">
+          </div>
+        </div>
+
+        <div>
+          <label for="message">
+            <span data-lang="en">Message</span>
+            <span data-lang="zh">详细描述</span>
+          </label>
+          <textarea id="message" name="message" required placeholder="Describe what happened or how we can help..." data-placeholder-en="Describe what happened or how we can help..." data-placeholder-zh="请描述你遇到的问题或建议..."></textarea>
+        </div>
+
+        <div>
+          <label for="reply_contact">
+            <span data-lang="en">Reply Contact</span>
+            <span data-lang="zh">回复方式</span>
+            <span class="opt">
+              <span data-lang="en">(optional)</span>
+              <span data-lang="zh">（选填）</span>
+            </span>
+          </label>
+          <input id="reply_contact" type="text" name="reply_contact" placeholder="Optional: enter your email if you would like a reply" data-placeholder-en="Optional: enter your email if you would like a reply" data-placeholder-zh="选填：如需我们回复，请留下你的联系邮箱">
+        </div>
+
+        <div id="form-status" class="status" role="status" aria-live="polite"></div>
+
+        <div class="submit-row">
+          <button class="submit-btn" id="submit-btn" type="submit">
+            <span data-lang="en">Send Message</span>
+            <span data-lang="zh">提交反馈</span>
+          </button>
+          <span class="form-note">
+            <span data-lang="en">Sent securely over HTTPS via Web3Forms.</span>
+            <span data-lang="zh">通过 Web3Forms HTTPS 加密提交。</span>
+          </span>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 ZOKO: Block Intercept</span>
+      <span class="sep">|</span>
+      <a href="./privacy.html">
+        <span data-lang="en">Privacy Policy</span>
+        <span data-lang="zh">隐私政策</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "zoko_site_lang";
+      var root = document.documentElement;
+      var toggleBtn = document.getElementById("lang-toggle");
+      var form = document.getElementById("support-form");
+      var submitBtn = document.getElementById("submit-btn");
+      var statusBox = document.getElementById("form-status");
+
+      var messages = {
+        en: {
+          title: "ZOKO: Block Intercept — Support & Help",
+          toggle: "中文",
+          sending: "Sending...",
+          send: "Send Message",
+          success: "Thank you! Your message has been sent successfully.",
+          error: "Sorry, something went wrong while sending your message. Please try again later."
+        },
+        zh: {
+          title: "ZOKO: Block Intercept — 技术支持与帮助",
+          toggle: "EN",
+          sending: "提交中...",
+          send: "提交反馈",
+          success: "感谢你的反馈！消息已成功提交。",
+          error: "提交失败，请稍后重试。"
+        }
+      };
+
+      function getInitialLang() {
+        try {
+          var saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === "en" || saved === "zh") return saved;
+        } catch (e) {}
+        var navLang = (navigator.language || "").toLowerCase();
+        return navLang.indexOf("zh") === 0 ? "zh" : "en";
+      }
+
+      function applyLang(lang) {
+        root.setAttribute("data-lang", lang);
+        root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+        document.title = messages[lang].title;
+        toggleBtn.textContent = messages[lang].toggle;
+
+        var fields = document.querySelectorAll("[data-placeholder-" + lang + "]");
+        for (var i = 0; i < fields.length; i++) {
+          fields[i].setAttribute("placeholder", fields[i].getAttribute("data-placeholder-" + lang));
+        }
+
+        var options = document.querySelectorAll("select option[data-" + lang + "]");
+        for (var j = 0; j < options.length; j++) {
+          options[j].textContent = options[j].getAttribute("data-" + lang);
+        }
+
+        if (!submitBtn.disabled) {
+          var enSpan = submitBtn.querySelector('[data-lang="en"]');
+          var zhSpan = submitBtn.querySelector('[data-lang="zh"]');
+          if (enSpan) enSpan.textContent = messages.en.send;
+          if (zhSpan) zhSpan.textContent = messages.zh.send;
+        }
+
+        try {
+          localStorage.setItem(STORAGE_KEY, lang);
+        } catch (e) {}
+      }
+
+      function showStatus(type, text) {
+        statusBox.className = "status show " + type;
+        statusBox.textContent = text;
+      }
+
+      function currentLang() {
+        return root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+      }
+
+      applyLang(getInitialLang());
+
+      toggleBtn.addEventListener("click", function () {
+        applyLang(currentLang() === "zh" ? "en" : "zh");
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var lang = currentLang();
+        var action = form.getAttribute("action") || "";
+
+        submitBtn.disabled = true;
+        var labelSpan = submitBtn.querySelector('[data-lang="' + lang + '"]');
+        if (labelSpan) labelSpan.textContent = messages[lang].sending;
+        statusBox.className = "status";
+        statusBox.textContent = "";
+
+        fetch(action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { "Accept": "application/json" }
+        })
+          .then(function (response) {
+            return response.json().then(function (data) {
+              return { ok: response.ok, data: data };
+            });
+          })
+          .then(function (result) {
+            if (result.ok && result.data && result.data.success) {
+              form.reset();
+              showStatus("success", messages[currentLang()].success);
+            } else {
+              showStatus("error", messages[currentLang()].error);
+            }
+          })
+          .catch(function () {
+            showStatus("error", messages[currentLang()].error);
+          })
+          .finally(function () {
+            submitBtn.disabled = false;
+            var enSpan = submitBtn.querySelector('[data-lang="en"]');
+            var zhSpan = submitBtn.querySelector('[data-lang="zh"]');
+            if (enSpan) enSpan.textContent = messages.en.send;
+            if (zhSpan) zhSpan.textContent = messages.zh.send;
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
